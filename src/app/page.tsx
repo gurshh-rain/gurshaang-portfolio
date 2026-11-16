@@ -1,66 +1,74 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { AsciiScene } from "@/components/ascii-scene";
+import { ActivityGraph } from "@/components/activity-graph";
+import { SiteControls } from "@/components/site-controls";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main id="top">
+      <header className="site-header">
+        <a className="wordmark" href="#top" aria-label="gurshaan gill, home">
+          gurshaan gill
+        </a>
+        <nav aria-label="primary navigation">
+          <Link href="/projects">projects</Link>
+          <a href="mailto:gurshaan1124@gmail.com">email</a>
+          <a href="https://github.com/gurshh-rain" target="_blank" rel="noreferrer">github</a>
+          <a href="https://www.linkedin.com/in/gurshaan-gill-5b48603a4/" target="_blank" rel="noreferrer">linkedin</a>
+          <SiteControls />
+        </nav>
+      </header>
+
+      <AsciiScene />
+
+      <section className="intro section" id="about" aria-labelledby="about-title">
+        <div className="section-kicker">
+          <h1 id="about-title">about</h1>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <ul className="statement-list">
+          <li>
+            <span>i&apos;m gurshaan gill, from toronto + waterloo, on</span>
+          </li>
+          <li>
+            <span>studying{" "}</span>
+            <span className="marker-highlight">
+              mechatronics engineering @{" "}
+              <a href="https://uwaterloo.ca/future-students/programs/mechatronics-engineering" target="_blank" rel="noreferrer">
+                uwaterloo ↗
+              </a>
+            </span>
+          </li>
+          <li><span>i build things that move, think, and work in the real world</span></li>
+          <li><span>focused on robotics, computer vision, and agentic ai</span></li>
+          <li><span>now: building tactile data infrastructure @ phydata</span></li>
+        </ul>
+      </section>
+
+      <section className="section" aria-label="github contributions">
+        <ActivityGraph />
+      </section>
+
+      <section className="section contact" id="contact" aria-labelledby="contact-title">
+        <div className="section-kicker">
+          <h2 id="contact-title">say hello</h2>
         </div>
-      </main>
-    </div>
+        <p>
+          open to collaborations, research, and ambitious side projects. if you
+          have an idea in mind, send a note.
+        </p>
+        <a className="email-link" href="mailto:gurshaan1124@gmail.com">
+          <span>gurshaan1124@gmail.com</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <footer>
+        <div>
+          <span>© 2026 gurshaan gill</span>
+        </div>
+        <a href="#top">back to top ↑</a>
+        <p>depth over hype. build from first principles.</p>
+      </footer>
+    </main>
   );
 }
