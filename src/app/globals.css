@@ -135,6 +135,121 @@ main {
   image-rendering: pixelated;
 }
 
+/* the "get in touch" window (contact-dialog.tsx) */
+html:has(.contact[open]) {
+  overflow: hidden;
+  /* the backdrop doesn't cover the empty scrollbar space, so dim that to match */
+  background: color-mix(in srgb, var(--paper) 28%, rgb(5 6 9));
+}
+
+html:has(.contact[open]) body {
+  min-height: 100vh;
+}
+
+.contact {
+  width: min(32rem, 91vw);
+  max-height: 90svh;
+  padding: 38px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  color: var(--ink);
+  box-shadow: 0 8px 40px rgb(0 0 0 / 20%);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.contact::backdrop {
+  background: rgb(5 6 9 / 72%);
+}
+
+.contact h2 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.contact p {
+  margin: 0;
+}
+
+.contact a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.contact button {
+  flex: none;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.contact button:hover {
+  color: var(--ink);
+}
+
+.contact :is(a, button):focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.contact .contact-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+}
+
+.contact-email {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 8px 0;
+  border-block: 1px solid var(--line);
+}
+
+/* the sand colour of the split-v link */
+.contact-email a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #453b29;
+}
+
+[data-theme="dark"] .contact-email a {
+  color: #e7d9bb;
+}
+
+.contact-links {
+  display: flex;
+  gap: 22px;
+  font-family: var(--font-pixel), var(--font-mono), monospace;
+  font-size: 17px;
+}
+
+.contact-status:not(:empty) {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .contact {
+    padding: 24px 18px 22px;
+    font-size: 14px;
+  }
+
+  .contact .contact-close {
+    top: 10px;
+  }
+}
+
 /* how many ai tokens i've used (token-counter.tsx), in the empty corner */
 .token-counter {
   position: fixed;

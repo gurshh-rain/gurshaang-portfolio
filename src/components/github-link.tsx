@@ -2,7 +2,7 @@
 export function GithubLink() {
   return (
     <>
-    <a className="icon-link" href="mailto:gurshaan1124@gmail.com" aria-label="email gurshaan">
+    <a className="icon-link" href="mailto:gurshaan1124@gmail.com" aria-label="email gurshaan" aria-haspopup="dialog">
       <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
       </svg>
