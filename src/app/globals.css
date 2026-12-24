@@ -391,9 +391,14 @@ nav a {
   content: "]";
 }
 
-.nav-icon {
-  width: 12px;
-  height: 12px;
+.pixel-icon {
+  flex: none;
+}
+
+/* the written links use the wordmark's pixel font */
+.site-header nav a:not(.icon-link) {
+  font-family: var(--font-pixel), var(--font-mono), monospace;
+  font-size: 16px;
 }
 
 .ascii-scene {
@@ -547,12 +552,6 @@ nav a {
 /* the banner image itself is teal; show it in black and white like the ocean */
 .home-banner img {
   filter: grayscale(1) contrast(1.1);
-}
-
-/* 14px is two screen pixels per pixel of the drawing, so its edges stay sharp */
-.nav-icon.pixel-icon {
-  width: 14px;
-  height: 14px;
 }
 
 .statement-list {
@@ -996,6 +995,8 @@ footer p {
 
   nav {
     justify-content: flex-start;
+    /* keeps every item on one line on a narrow phone */
+    column-gap: 8px;
   }
 
   .canvas-shell,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { PixelIcon } from "@/components/pixel-icon";
 
 const THEME_EVENT = "theme-change";
 
@@ -47,9 +48,7 @@ export function SiteControls() {
       title={dark ? "light mode" : "dark mode"}
     >
       {/* a sun or a moon: whichever theme the button switches to */}
-      <svg className="nav-icon pixel-icon" viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true">
-        <path fill="currentColor" d={dark ? SUN : MOON} />
-      </svg>
+      <PixelIcon path={dark ? SUN : MOON} />
     </button>
   );
 }
