@@ -88,7 +88,7 @@ vec2 sheet(vec2 p, float solid, float wake) {
   // slow, wide currents bend everything; small eddies make the edges of the foam ragged
   vec2 current = vec2(fbm(p * 0.45 + time * 0.025), fbm(p * 0.45 + 5.2 - time * 0.02)) - 0.47;
   vec2 eddy = vec2(fbm(p * 2.3 - time * 0.05), fbm(p * 2.3 + 8.1 + time * 0.04)) - 0.47;
-  vec2 q = p + current * 2.6 + eddy * 0.75;
+  vec2 q = p + current * 2.6 + eddy * 0.5;
 
   // how much foam there is here: none over most of the water, thick in a few places
   float thick = smoothstep(0.36, 0.74, fbm(p * 0.33 + current * 0.9 + vec2(3.7, time * 0.012)));
@@ -100,22 +100,17 @@ vec2 sheet(vec2 p, float solid, float wake) {
   float fine = net(q * 2.4 + eddy + 3.1, time * 0.3);
   float width = (thick * 0.34 + 0.05 + wake * 0.09) * (broken * 1.7 - 0.42) - (1.0 - solid) * 0.06;
   float threads = smoothstep(0.02, -0.02, wide - width);
-  float lace = smoothstep(0.03, -0.03, fine - (thick - 0.4 + wake * 0.15) * (broken * 1.1 - 0.05));
+  float lace = smoothstep(0.03, -0.03, fine - (thick - 0.55 + wake * 0.15) * (broken * 1.1 - 0.05));
   // milky water just under the foam
   float milk = pow(1.0 - smoothstep(0.0, 0.6, wide), 2.0) * thick;
-
-  // single bubbles, scattered around the foam
-  vec2 spot = floor(p * 23.0 + current * 40.0);
-  float bubbles = step(0.988 - 0.03 * thick, hash(spot)) * smoothstep(0.12, 0.4, thick)
-    * step(0.5, noise(p * 1.7 + 2.0));
 
   // broad patches of deep and shallow water, with faint streaks
   float depth = smoothstep(0.36, 0.66, fbm(p * 0.28 + current * 0.5 + 20.0));
   float streaks = fbm(q * vec2(3.0, 1.2));
 
-  float tone = depth * (0.05 + 0.2 * streaks) * solid + milk * 0.34
-    + threads * (0.5 + 0.5 * thick) + lace * 0.6 + bubbles * 0.8;
-  return vec2(tone, clamp(threads + lace + bubbles, 0.0, 1.0));
+  float tone = depth * (0.02 + 0.13 * streaks) * solid + milk * 0.3
+    + threads * (0.5 + 0.5 * thick) + lace * 0.6;
+  return vec2(tone, clamp(threads + lace, 0.0, 1.0));
 }
 
 void main() {
