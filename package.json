@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "tokens": "node scripts/count-tokens.mjs"
   },
   "dependencies": {
     "katex": "^0.19.1",

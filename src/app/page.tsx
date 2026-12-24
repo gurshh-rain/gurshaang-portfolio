@@ -70,7 +70,7 @@ export default function Home() {
             <span>, a learned tokenizer for efficient video vision transformers</span>
           </li>
           <li><span className="marker-highlight marker-blue">now: tokenmaxxing + robotics</span></li>
-          <li><span>open to engineering internships, reach out at gurshaan1124@gmail.com</span></li>
+          <li><span>looking for summer 2027 internships, reach out at gurshaan1124@gmail.com</span></li>
         </ul>
       </section>
 

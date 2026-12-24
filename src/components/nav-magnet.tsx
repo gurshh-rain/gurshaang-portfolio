@@ -78,7 +78,7 @@ export function NavMagnet() {
       if (!(to instanceof Node) || !hover.nav.contains(to)) hide();
     };
 
-    // the animal / play-pause / theme buttons change width when clicked
+    // the theme button can change width when clicked
     const onClick = () => {
       if (hover) requestAnimationFrame(() => hover && place(hover));
     };

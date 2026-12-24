@@ -130,9 +130,49 @@ main {
   z-index: 0;
   width: 100%;
   height: 100%;
-  /* how strongly the ocean shows through (1 = pure black or white) */
-  opacity: 0.34;
+  /* how strongly the ocean shows through (1 = the foam is pure black or white) */
+  opacity: 0.6;
   image-rendering: pixelated;
+}
+
+/* how many ai tokens i've used (token-counter.tsx), in the empty corner */
+.token-counter {
+  position: fixed;
+  right: 20px;
+  bottom: 16px;
+  z-index: 1;
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  /* stays inside the margin beside the 720px text column */
+  max-width: calc((100vw - 720px) / 2 - 40px);
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: right;
+  pointer-events: none;
+  animation: page-pixels 450ms step-end 900ms backwards;
+}
+
+.token-counter b {
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-family: var(--font-digits), var(--font-mono), monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* no room for it beside the text */
+@media (max-width: 1239px) {
+  .token-counter {
+    display: none;
+  }
 }
 
 .site-header {
@@ -387,6 +427,17 @@ nav a {
 .section-kicker span {
   color: var(--muted);
   font-size: 10px;
+}
+
+/* the banner image itself is teal; show it in black and white like the ocean */
+.home-banner img {
+  filter: grayscale(1) contrast(1.1);
+}
+
+/* 14px is two screen pixels per pixel of the drawing, so its edges stay sharp */
+.nav-icon.pixel-icon {
+  width: 14px;
+  height: 14px;
 }
 
 .statement-list {
@@ -914,6 +965,21 @@ main :is(
   backdrop-filter: blur(var(--text-backdrop-blur, 5px));
 }
 
+/* a frosted panel, like the token counter */
+main .activity {
+  padding: 16px 18px 18px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 600px) {
+  main .activity {
+    padding: 12px;
+  }
+}
+
 main .activity :is(p, li, dt, dd, h1, h2, h3, h4) {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -947,8 +1013,7 @@ main .activity :is(p, li, dt, dd, h1, h2, h3, h4) {
 .site-header nav a[href^="mailto:"] { view-transition-name: nav-mail; }
 .site-header nav a[href*="github.com"] { view-transition-name: nav-github; }
 .site-header nav a[href*="linkedin.com"] { view-transition-name: nav-linkedin; }
-.site-header nav button:nth-of-type(1) { view-transition-name: nav-control-1; }
-.site-header nav button:nth-of-type(2) { view-transition-name: nav-control-2; }
+.site-header nav button { view-transition-name: nav-theme; }
 
 .site-header .wordmark,
 .site-header nav > * {
