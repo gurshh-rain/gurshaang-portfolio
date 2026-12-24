@@ -140,13 +140,13 @@ void main() {
   float tone = (water.x - 0.01) * (1.0 + clamp(touched.x, -0.7, 1.0) * 1.4);
   float foam = min(water.y, 1.0);
 
-  // Calmer water behind the text column (720 css pixels wide) and more life at the sides.
-  float side = smoothstep(150.0, 260.0, abs(cell.x - size.x * 0.5));
-  tone *= mix(0.4, 1.0, side);
+  // Dark, quiet water behind the text column (720 css pixels wide), fading back in beside it.
+  float side = smoothstep(175.0, 310.0, abs(cell.x - size.x * 0.5));
+  tone *= mix(0.28, 1.0, side);
 
   float on = step(bayer8(cell) + 0.008, tone);
   // foam is bright, open water is faint; both are dimmer behind the text
-  float strength = mix(0.4, 1.0, foam) * mix(0.55, 1.0, side);
+  float strength = mix(0.4, 1.0, foam) * mix(0.38, 1.0, side);
   gl_FragColor = vec4(ink, 1.0) * on * strength;
 }
 `;
