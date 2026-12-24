@@ -1,28 +1,57 @@
 "use client";
 
-import { CSSProperties, useEffect, useState } from "react";
+import { CSSProperties, KeyboardEvent, useEffect, useRef, useState } from "react";
 
 type Contribution = { date: string; count: number; level: number };
+type Tip = { index: number; x: number; y: number; shift: number };
 
-// Keep complete Sunday-based columns, including the current partial week.
-function calendar(contributions: Contribution[]) {
+const LENGTH = 26 * 7;
+const PROFILE = "https://github.com/gurshh-rain";
+
+const utc = (date: string) => new Date(`${date}T00:00:00Z`);
+
+const describe = (day: Contribution) =>
+  `${day.count || "no"} contribution${day.count === 1 ? "" : "s"} on ${utc(day.date).toLocaleString(
+    "en-US",
+    { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" },
+  )}`;
+
+// The most recent 182 days, oldest first. Both partial weeks stay on screen, so the
+// headline total always matches the cells below it.
+function recentDays(contributions: Contribution[]) {
   const today = new Date().toISOString().slice(0, 10);
-  const end = new Date(`${today}T00:00:00Z`);
-  const start = new Date(end);
-  start.setUTCDate(end.getUTCDate() - end.getUTCDay() - 25 * 7);
-  const byDate = new Map(contributions.map((day) => [day.date, day]));
-  return Array.from({ length: 26 * 7 }, (_, index) => {
-    const date = new Date(start);
-    date.setUTCDate(start.getUTCDate() + index);
-    const key = date.toISOString().slice(0, 10);
-    return key > today ? null : byDate.get(key) ?? null;
+  return contributions
+    .filter((day) => day.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(-LENGTH);
+}
+
+// One label per month, skipping a month too short to fit its name.
+function monthLabels(days: Contribution[], offset: number, weeks: number) {
+  const starts = days.flatMap((day, index) =>
+    index === 0 || day.date.endsWith("-01")
+      ? [{ date: day.date, week: Math.floor((index + offset) / 7) }]
+      : [],
+  );
+  return starts.flatMap((start, index) => {
+    const end = starts[index + 1]?.week ?? weeks;
+    if (index < starts.length - 1 && end - start.week < 3) return [];
+    return [{
+      ...start,
+      end,
+      name: utc(start.date).toLocaleString("en-US", { month: "short", timeZone: "UTC" }),
+    }];
   });
 }
 
 export function ActivityGraph() {
-  const [days, setDays] = useState<(Contribution | null)[] | null>(null);
+  const [days, setDays] = useState<Contribution[] | null>(null);
   const [status, setStatus] = useState("loading contributions...");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [tip, setTip] = useState<Tip | null>(null);
+  // Only one cell is in the tab order; arrow keys move between the rest.
+  const [current, setCurrent] = useState(LENGTH - 1);
+  const root = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -43,8 +72,12 @@ export function ActivityGraph() {
             Number.isInteger(day.count) && day.count >= 0 &&
             Number.isInteger(day.level) && day.level >= 0 && day.level <= 4,
         );
-        if (!contributions.length) throw new Error("Invalid contribution data");
-        if (mounted) setDays(calendar(contributions));
+        const recent = recentDays(contributions);
+        if (!recent.length) throw new Error("Invalid contribution data");
+        if (mounted) {
+          setDays(recent);
+          setCurrent(recent.length - 1);
+        }
       })
       .catch(() => {
         if (mounted) setStatus("contributions unavailable — view on github ↗");
@@ -58,71 +91,108 @@ export function ActivityGraph() {
     };
   }, []);
 
-  const total = days?.reduce((sum, day) => sum + (day?.count ?? 0), 0) ?? 0;
-  return (
-    <div className="activity">
-      <div className="activity-heading">
-        <a href="https://github.com/gurshh-rain" target="_blank" rel="noreferrer">
-          github / gurshh-rain ↗
-        </a>
-        <span>{days ? `${total} contributions / 26 weeks` : "26 weeks"}</span>
-      </div>
-      {days ? (
-        <>
-          <div className="activity-months" aria-hidden="true">
-            {Array.from({ length: 26 }, (_, week) => {
-              const day = days.slice(week * 7, week * 7 + 7).find(Boolean);
-              const previous = days.slice((week - 1) * 7, week * 7).find(Boolean);
-              const month = day?.date.slice(0, 7);
-              return (
-                <span key={week}>
-                  {day && (week === 0 || month !== previous?.date.slice(0, 7))
-                    ? new Date(`${day.date}T00:00:00Z`).toLocaleString("en", {
-                        month: "short", timeZone: "UTC",
-                      }).toLowerCase()
-                    : ""}
-                </span>
-              );
-            })}
-          </div>
-          <div className="activity-grid" aria-label="daily github contribution counts">
-            {days.map((day, index) => {
-              const label = day
-                ? `${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`
-                : "";
-              return day ? (
-                <button
-                  type="button"
-                  className="activity-cell"
-                  data-level={day.level}
-                  key={day.date}
-                  aria-label={label}
-                  title={label}
-                  onMouseEnter={() => setSelected(label)}
-                  onMouseLeave={() => setSelected(null)}
-                  onFocus={() => setSelected(label)}
-                  onBlur={() => setSelected(null)}
-                  onClick={() => setSelected(label)}
-                  style={{ "--delay": Math.floor(index / 7) } as CSSProperties}
-                />
-              ) : <span key={`empty-${index}`} />;
-            })}
-          </div>
-          <div className="activity-caption">
-            <span aria-live="polite">{selected ?? "hover or focus a square to inspect a day"}</span>
-            <span className="activity-legend" aria-label="brighter dotted squares indicate more contributions">
-              less
-              {[0, 1, 2, 3, 4].map((level) => (
-                <span key={level} className="activity-cell" data-level={level} aria-hidden="true" />
-              ))}
-              more
-            </span>
-          </div>
-        </>
-      ) : (
+  if (!days) {
+    return (
+      <div className="activity">
         <p className="activity-status" role="status">
-          <a href="https://github.com/gurshh-rain" target="_blank" rel="noreferrer">{status}</a>
+          <a href={PROFILE} target="_blank" rel="noreferrer">{status}</a>
         </p>
+      </div>
+    );
+  }
+
+  const total = days.reduce((sum, day) => sum + day.count, 0);
+  const offset = utc(days[0].date).getUTCDay();
+  const weeks = Math.ceil((offset + days.length) / 7);
+
+  function show(index: number, cell: HTMLElement) {
+    if (!root.current) return;
+    const box = root.current.getBoundingClientRect();
+    const bounds = cell.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2 - box.left;
+    // Shifting by the same fraction as the position keeps the tip inside the graph.
+    setTip({ index, x, y: bounds.top - box.top, shift: (x / box.width) * -100 });
+  }
+
+  function onKeyDown(event: KeyboardEvent, index: number) {
+    if (event.key === "Escape") return setTip(null);
+    const last = days!.length - 1;
+    const next = ({
+      ArrowLeft: index - 7,
+      ArrowRight: index + 7,
+      ArrowUp: index - 1,
+      ArrowDown: index + 1,
+      Home: 0,
+      End: last,
+    } as Record<string, number>)[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const cell = grid.current?.children[Math.max(0, Math.min(last, next))];
+    if (cell instanceof HTMLElement) cell.focus();
+  }
+
+  return (
+    <div className="activity" ref={root} style={{ "--weeks": weeks } as CSSProperties}>
+      <a className="activity-total" href={PROFILE} target="_blank" rel="noreferrer">
+        {total.toLocaleString("en-US")} contributions in the last six months
+      </a>
+      <div className="activity-months" aria-hidden="true">
+        {monthLabels(days, offset, weeks).map((label) => (
+          <span
+            key={label.date}
+            style={{
+              gridColumn: `${label.week + 1} / ${label.end + 1}`,
+              justifySelf: weeks - label.week < 3 ? "end" : undefined,
+            }}
+          >
+            {label.name}
+          </span>
+        ))}
+      </div>
+      <div
+        className="activity-grid"
+        ref={grid}
+        role="group"
+        aria-label="github contributions by day. use arrow keys to explore."
+        onMouseLeave={() => setTip(null)}
+      >
+        {days.map((day, index) => {
+          const week = Math.floor((index + offset) / 7);
+          const row = (index + offset) % 7;
+          return (
+            <button
+              type="button"
+              className="activity-cell"
+              key={day.date}
+              data-level={day.level}
+              data-active={tip?.index === index || undefined}
+              aria-label={describe(day)}
+              tabIndex={index === current ? 0 : -1}
+              onMouseEnter={(event) => show(index, event.currentTarget)}
+              onClick={(event) => show(index, event.currentTarget)}
+              onFocus={(event) => {
+                setCurrent(index);
+                show(index, event.currentTarget);
+              }}
+              onBlur={() => setTip(null)}
+              onKeyDown={(event) => onKeyDown(event, index)}
+              style={{ gridArea: `${row + 1} / ${week + 1}`, "--delay": week + row } as CSSProperties}
+            />
+          );
+        })}
+      </div>
+      {tip && (
+        <span
+          className="activity-tip"
+          aria-hidden="true"
+          style={{
+            left: tip.x,
+            top: tip.y,
+            transform: `translate(${tip.shift}%, calc(-100% - 6px))`,
+          }}
+        >
+          {describe(days[tip.index])}
+        </span>
       )}
     </div>
   );

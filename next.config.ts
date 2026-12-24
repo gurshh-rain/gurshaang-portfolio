@@ -1,7 +1,5 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  transpilePackages: ["ascii-animals"],
-};
+const nextConfig: NextConfig = {};
 
 export default nextConfig;

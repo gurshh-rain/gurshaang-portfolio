@@ -1,0 +1,258 @@
+.post {
+  max-width: none;
+  padding-top: 40px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 36px;
+  border-radius: 4px;
+  background: #000;
+  object-fit: contain;
+}
+
+.post h2 {
+  margin: 44px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.post p,
+.post li {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.post ul,
+.post ol {
+  padding-left: 20px;
+}
+
+.post code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--soft);
+  font-size: 12px;
+  text-transform: none;
+}
+
+.post :global(.katex) {
+  font-size: 1.05em;
+  text-transform: none;
+}
+
+.post :global(.tex-block) {
+  margin: 18px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+.note {
+  margin: 20px 0;
+  padding: 12px 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.figure {
+  margin: 24px 0;
+  padding: 16px;
+  border-radius: 6px;
+  /* frosted panel so the moving ascii background doesn't show through the diagram */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.table {
+  width: 100%;
+  margin: 18px 0;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* scroll reveal: see src/components/scroll-reveal.tsx. lines light up top to bottom;
+   within a line, each word fades in as the line's progress (--p, 0..1) passes the
+   word's position (--i of --n) */
+.post :global(.reveal-word) {
+  opacity: clamp(0.12, calc(var(--p, 1) * (var(--n) + 1) - var(--i)), 1);
+  transition: opacity 120ms linear;
+}
+
+/* side-by-side clips of different shapes at equal height: columns are sized by
+   each clip's aspect ratio (16:9 sim next to a 9:16 phone recording) */
+.mediaPair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.778fr) minmax(0, 0.5625fr);
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.mediaPair figure {
+  margin: 0;
+}
+
+.mediaPair video {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  background: #000;
+}
+
+.mediaPair figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* leave room above a heading or paragraph when jumped to from the table of contents */
+.post [id] {
+  scroll-margin-top: 32px;
+}
+
+/* pinned, scroll-driven figure (wato-asd/explainer.tsx) */
+.raceOuter {
+  position: relative;
+  margin: 24px 0;
+}
+
+.racePin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  align-items: center;
+}
+
+.raceFigure {
+  width: 100%;
+  padding: 16px;
+  border-radius: 6px;
+  /* frosted panel so the moving ascii background doesn't run through the grids */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.raceFigure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the hand-drawn scroll explainer (wato-asd/explainer.tsx) */
+.explainer {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  /* excalidraw's hand-drawn font (globals.css); symbols it lacks fall back to the system font */
+  font-family: "Excalifont", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* the site lowercases text, which would turn the math's Σ into σ and E[·] into e[·] */
+  text-transform: none;
+}
+
+.figure .video {
+  margin-bottom: 0;
+}
+
+/* yellow highlighter, matching the one on the home page */
+.credit {
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgb(250 204 21 / 35%);
+  color: var(--ink);
+}
+
+
+/* two still figures side by side (uav cfd screenshots); stacks on narrow screens */
+.figurePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.figurePair .figure {
+  margin: 0;
+  padding: 8px;
+}
+
+/* the screenshots differ slightly in shape; crop both to one ratio so the pair lines up */
+.figurePair img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .figurePair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

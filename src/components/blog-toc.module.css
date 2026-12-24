@@ -1,0 +1,83 @@
+/* Sits in the empty space left of the 720px column; hidden when there isn't room. */
+.toc {
+  position: fixed;
+  top: 120px;
+  left: max(16px, calc(50% - 360px - 48px - 208px));
+  z-index: 2;
+  width: 208px;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  padding: 14px 14px 12px;
+  border-radius: 6px;
+  /* frosted panel so the moving ascii background doesn't run through the text */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  line-height: 1.45;
+  scrollbar-width: none;
+  text-align: left;
+  /* override the global header `nav` flex layout */
+  display: block;
+}
+
+.heading {
+  margin: 0 0 10px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.list,
+.sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li + li {
+  margin-top: 6px;
+}
+
+.sublist {
+  margin: 6px 0 2px;
+  padding-left: 10px;
+  border-left: 1px solid var(--soft);
+}
+
+.sublist li + li {
+  margin-top: 4px;
+}
+
+.link,
+.sublink {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.sublink {
+  opacity: 0.8;
+}
+
+.link:hover,
+.sublink:hover {
+  color: var(--ink);
+}
+
+.link.current,
+.sublink.current {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.sublink.current {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1240px) {
+  .toc {
+    display: none;
+  }
+}

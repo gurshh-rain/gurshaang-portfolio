@@ -1,89 +1,210 @@
-export const projects = [
+export type Project = {
+  id: string;
+  kind: string;
+  title: string;
+  description: string;
+  live?: string;
+  github?: string;
+  video?: string;
+  poster?: string;
+  /** still image shown when there is no video */
+  image?: string;
+  /** small muted tag after the title, e.g. "*in progress" */
+  status?: string;
+  /** fill the 16:9 thumbnail image or video (cropping its edges) instead of fitting it with bars */
+  cover?: boolean;
+  /** where a covered thumbnail is anchored (css object-position), e.g. "center 85%" */
+  coverPosition?: string;
+  /** colour behind a fitted (not covered) thumbnail, for media too wide to crop, e.g. "#fff" */
+  thumbBackground?: string;
+  /** internal write-up; the card links here when set */
+  blog?: string;
+};
+
+export const projects: Project[] = [
   {
-    number: "N°001",
-    category: "computer vision",
-    title: "land-cover classification & deforestation detection",
+    id: "argo",
+    kind: "personal project",
+    title: "argo",
     description:
-      "a cnn pipeline that classifies satellite imagery across two points in time and surfaces forest-to-non-forest conversion.",
-    stack: ["python", "pytorch", "cnns"],
-    image: "/projects/land-cover.webp",
-    imageAlt: "satellite image patches comparing forest cover before and after deforestation",
-    imageLabel: "temporal change-detection output",
-    repo: "https://github.com/gurshh-rain/Multi-Temporal-Land-Cover-Classification-and-Deforestation-Detection-via-Convolutional-Neural-Networ",
-    imageSource: "https://github.com/gurshh-rain/Multi-Temporal-Land-Cover-Classification-and-Deforestation-Detection-via-Convolutional-Neural-Networ/blob/main/Satellite_Vision_Model.ipynb",
-    glyph: "  [ t0 ]      [ t1 ]\n  ::####      ::##..\n  :#####  ->  :##...\n  ####::      ##::::\n       \\      /\n        [ cnn ]",
+      "orchestrate your coding agents. bring claude code, codex, and devin together to plan, build, and review in one native workspace for mac and windows.",
+    live: "https://argoai-dev.vercel.app",
+    github: "https://github.com/gurshh-rain/argo",
+    video: "/projects/argo.mp4",
   },
   {
-    number: "N°002",
-    category: "robotics",
-    title: "vision-guided 6-dof robotic arm simulation",
+    id: "split-v",
+    kind: "machine learning",
+    title: "SPLIT-V: Learning Spatio-Temporal Split-or-Reuse Policies for Efficient Video Transformers",
     description:
-      "a robotic-arm simulation paired with yolov8 perception for object-aware manipulation and pick-and-place workflows.",
-    stack: ["python", "ros 2", "gazebo", "yolov8"],
-    image: "/projects/robot-arm.webp",
-    imageAlt: "render of a multi-joint robotic arm and end effector",
-    imageLabel: "robotic-arm render",
-    repo: "https://github.com/gurshh-rain/6dof-robotic-arm-simulation-yolo-integration",
-    imageSource: "https://github.com/gurshh-rain/gurshaang-portfolio/blob/main/public/SurgicalArm/Surgical-Arm.png",
-    glyph: "       .--------.\n   o---|  .  .  |---o\n  /    '--------'    \\\n /       |    |       \\\no        o    o        o\n         /    \\",
+      "a learned video tokenizer that works like a video codec: for every region of every two frames, a small ppo-trained policy reuses its earlier tokens, encodes it as one coarse token, or splits it into four fine ones. on ucf101 it beats run-length tokenization at matched token budgets, by up to 1.66 points.",
+    github: "https://github.com/gurshh-rain/split-v",
+    video: "/projects/split-v.mp4",
+    thumbBackground: "#fff",
+    blog: "/projects/split-v",
   },
   {
-    number: "N°003",
-    category: "physical ai",
-    title: "ros 2 multi-robot warehouse coordination",
+    id: "semantic-perception",
+    kind: "perception",
+    title: "real-time 3d semantic perception",
     description:
-      "a fleet framework for task allocation, navigation coordination, and inter-robot communication across mobile robots.",
-    stack: ["ros 2", "gazebo", "c++", "python"],
-    image: "/projects/fleet-graph.webp",
-    imageAlt: "ROS 2 computation graph for the multi-robot fleet manager",
-    imageLabel: "ROS 2 node graph",
-    repo: "https://github.com/gurshh-rain/ros2-fleet-manager",
-    imageSource: "https://github.com/gurshh-rain/ros2-fleet-manager/blob/main/frames_2026-07-30_14.30.44.pdf",
-    glyph: "  [r1] . . . . [ ]\n    :            :\n  [ ]    +----+  :\n    :    |    | [r2]\n  [r3] . +----+  :\n    . . . . . . [ ]",
+      "a ros 2 pipeline that fuses a lidar sweep with yolo11 instance masks into a semantically labelled 3d point cloud, then tracks every object with a class, id and velocity, streamed live to foxglove at 10 hz.",
+    video: "/projects/semantic-perception.mp4",
+    cover: true,
+    blog: "/projects/semantic-perception",
   },
   {
-    number: "N°004",
-    category: "computer vision",
-    title: "real-time fastener state monitoring",
+    id: "state-estimation",
+    kind: "state estimation",
+    title: "multi-sensor fusion and state estimation",
     description:
-      "an assembly-line perception system that detects and persistently tracks fasteners using yolov8 and bytetrack.",
-    stack: ["python", "yolov8", "bytetrack"],
-    image: "/projects/fastener-result.webp",
-    imageAlt: "tracked fastener detections on an automotive assembly line",
-    imageLabel: "ByteTrack detection output",
-    repo: "https://github.com/gurshh-rain/assembly-line-real-time-fastener-monitoring",
-    imageSource: "https://github.com/gurshh-rain/assembly-line-real-time-fastener-monitoring/blob/main/results_demo.gif",
-    glyph: "  +-----+   +-----+\n  |  o  |   |  o  |\n  +--:--+   +--:--+\n     :         :\n  ---+---------+-->\n     tracking...",
+      "an error-state ekf and a ukf on manifolds, side by side in ros 2, fusing imu, gnss, lidar and stereo visual odometry on a real kitti drive, and catching gnss outages, frozen receivers and imu bias jumps by cross-checking the sensors.",
+    video: "/projects/state-estimation.mp4",
+    cover: true,
+    blog: "/projects/state-estimation",
   },
   {
-    number: "N°005",
-    category: "controls",
-    title: "gradient-based pid auto-tuning",
+    id: "wato-asd",
+    kind: "watonomous",
+    title: "wato navigation stack",
     description:
-      "a pid controller implemented from scratch with numerically estimated gradients that optimize tracking error and overshoot.",
-    stack: ["python", "optimization", "controls"],
-    image: "/projects/pid-results.webp",
-    imageAlt: "PID response, error, and component output graphs after numerical optimization",
-    imageLabel: "optimized controller response",
-    repo: "https://github.com/gurshh-rain/Gradient-Based-Auto-Tuning-of-PID-Controller-Gains-via-Numerical-Optimization",
-    imageSource: "https://github.com/gurshh-rain/Gradient-Based-Auto-Tuning-of-PID-Controller-Gains-via-Numerical-Optimization/blob/main/visualize.py",
-    glyph: "  |     /\\\n  |----/--\\---/\\------\n  |   /    \\_/  \\____\n  |  /\n  | /\n  +------------------>",
+      "a ros 2 autonomy stack for a simulated robot: lidar costmap, map memory, a* planning, and pure-pursuit control, visualized in foxglove. a kalman-filter add-on tracks moving obstacles and d* lite replans around them.",
+    github: "https://github.com/gurshh-rain/wato_asd_training",
+    video: "/projects/wato-asd.mp4",
+    cover: true,
+    blog: "/projects/wato-asd",
   },
   {
-    number: "N°006",
-    category: "agentic ai",
-    title: "multi-agent claim & contradiction research",
+    id: "rl-arm",
+    kind: "reinforcement learning",
+    title: "rl robotic arm",
     description:
-      "a research pipeline that clusters claims across documents and explicitly surfaces contradictions between sources.",
-    stack: ["python", "langchain", "llms"],
-    image: "/projects/agent-eval.webp",
-    imageAlt: "evaluation chart comparing the multi-agent contradiction pipeline with a naive baseline",
-    imageLabel: "contradiction-detection evaluation",
-    repo: "https://github.com/gurshh-rain/agentic-research-search",
-    imageSource: "https://github.com/gurshh-rain/agentic-research-search/blob/main/eval/results/results.json",
-    glyph: "  [a]---[b]---[c]\n    \\    :    /\n     \\   :   /\n      [claim]\n     /   :   \\\n  [source] [source]",
+      "a two-servo arm that learns, with ppo in mujoco, to push itself back upright from whichever side it falls on. domain randomization carries the policy to the real robot, where it runs on an esp32.",
+    github: "https://github.com/gurshh-rain/rl_training_robotic_arm",
+    video: "/projects/rl-arm-sim.mp4",
+    blog: "/projects/rl-arm",
   },
-] as const;
+  {
+    id: "uav",
+    kind: "aerospace",
+    title: "stealth uav",
+    status: "*in progress",
+    description:
+      "a tailless flying-wing uav with a pusher prop, designed in solidworks and tested in cfd flow simulation before the build. the plan is a low-observable airframe: aligned edges, an internal bay, and a shielded, quieter prop.",
+    image: "/projects/uav/velocity-trajectories.png",
+    cover: true,
+    coverPosition: "center 75%",
+    blog: "/projects/uav",
+  },
+  {
+    id: "drone-frame",
+    kind: "cad",
+    title: "drone frame",
+    status: "*in progress",
+    description:
+      "a quadcopter frame in cad: four slotted x-arms with motor mounts, stacked plates on standoffs, and a raised cage on top for the battery and electronics, with a camera mount at the front.",
+    image: "/projects/drone-frame/top-iso.png",
+    cover: true,
+    coverPosition: "center 70%",
+    blog: "/projects/drone-frame",
+  },
+  {
+    id: "v6-engine",
+    kind: "cad",
+    title: "replica v6 engine model",
+    description:
+      "a replica v6 engine built in fusion 360 from more than 50 individual parts, modelled to practice assemblies, joints and tolerances.",
+    image: "/projects/v6-engine.jpg",
+    blog: "/projects/v6-engine",
+  },
+  {
+    id: "zip-ai",
+    kind: "reinforcement learning",
+    title: "linkedin zip rl model",
+    description:
+      "a playable version of linkedin's zip puzzle (draw one path through every cell, hitting the numbers in order) and a neural net that solves it. a residual cnn with policy and value heads picks each move from the legal directions, on boards from 4×4 up to 10×10.",
+    video: "/projects/zip-ai.mp4",
+  },
+  {
+    id: "turbofan-rul",
+    kind: "machine learning",
+    title: "turbofan engine rul forecasting",
+    description:
+      "predicts how many cycles nasa turbofan jet engines have left before failure, from 21 sensor streams. compares random forest, xgboost, and an lstm; an optimized lstm + xgboost ensemble reaches 12.59 cycles rmse (r² 0.90).",
+    github: "https://github.com/gurshh-rain/Modelling-LSTM-Random-Forest-and-XGBoost-to-Forecast-RUL-Metrics-of-NASA-Turbofan-Jet-Engines",
+    image: "/projects/turbofan-rul.svg",
+    blog: "/projects/turbofan-rul",
+  },
+  {
+    id: "jet-engine",
+    kind: "cad",
+    title: "jet engine model",
+    description:
+      "a turbojet modelled in solidworks from intake to nozzle: bellmouth, compressor, a combustor fed by a fuel manifold ring, turbine and a petal exhaust nozzle, all on one shaft.",
+    image: "/projects/jet-engine/render-iso.png",
+    cover: true,
+    blog: "/projects/jet-engine",
+  },
+  {
+    id: "fastener-monitoring",
+    kind: "computer vision",
+    title: "real-time fastener monitoring",
+    description:
+      "watches an engine assembly line and flags which screws are tightened and which are still loose. a fine-tuned yolov8 detector (0.987 map50) with bytetrack keeps each screw's identity through occlusion by gloves and tools.",
+    github: "https://github.com/gurshh-rain/assembly-line-real-time-fastener-monitoring",
+    video: "/projects/fastener-tracking.mp4",
+    blog: "/projects/fastener-monitoring",
+  },
+  {
+    id: "gesture-control",
+    kind: "computer vision",
+    title: "gesture-controlled computer",
+    description:
+      "control a computer's mouse with your hand through a webcam. mediapipe tracks 21 hand landmarks: point to move the smoothed cursor, pinch thumb and index to click or drag, and hold two fingers together to scroll at a speed set by how fast you move.",
+    github: "https://github.com/gurshh-rain/gesture-controlled-computer",
+    video: "/projects/gesture-control.mp4",
+  },
+  {
+    id: "satellite-deforestation",
+    kind: "computer vision",
+    title: "multi-temporal land-cover classification and deforestation detection via cnns",
+    description:
+      "a custom cnn that sorts sentinel-2 satellite patches into 10 land-cover classes, trained on eurosat (93.6% test accuracy). it then tiles two geotiff scenes of the same area taken at different times and flags tiles that went from forest to cropland, pasture, or buildings as likely deforestation.",
+    github: "https://github.com/gurshh-rain/Multi-Temporal-Land-Cover-Classification-and-Deforestation-Detection-via-Convolutional-Neural-Networ",
+    image: "/projects/satellite-deforestation.jpg",
+  },
+  {
+    id: "quadruped",
+    kind: "robotics",
+    title: "8-servo quadruped",
+    description:
+      "a four-legged walking robot with two servos per leg (8 total) and an ultrasonic sensor for sensing obstacles ahead, wired on a breadboard to an esp32.",
+    image: "/projects/quadruped.jpg",
+    blog: "/projects/quadruped",
+  },
+];
+
+// The /blogs page: personal writing (not the project write-ups, which live on /projects).
+// Add a post by creating src/app/blogs/<slug>/page.tsx and listing it here.
+/** in progress, listed at the bottom of the projects page */
+export const upcoming = [
+  "humanoid robot",
+  "carla fsd sim",
+  "electric scooter fsd",
+  "split-v computer vision research paper",
+  "humanoid actuator model",
+  "desktop lamp robot",
+];
+
+export type BlogPost = { href: string; title: string; date: string; summary?: string };
+export const blogs: BlogPost[] = [
+  {
+    href: "/blogs/start-before-youre-ready",
+    title: "start before you're ready",
+    date: "nov 27, 2026",
+    summary: "why the fastest way to learn something is to build a bad version of it first.",
+  },
+];
 
 export const experiences = [
   {
