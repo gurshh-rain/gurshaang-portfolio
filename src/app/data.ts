@@ -210,14 +210,7 @@ export const upcoming = [
 ];
 
 export type BlogPost = { href: string; title: string; date: string; summary?: string };
-export const blogs: BlogPost[] = [
-  {
-    href: "/blogs/start-before-youre-ready",
-    title: "start before you're ready",
-    date: "nov 27, 2026",
-    summary: "why the fastest way to learn something is to build a bad version of it first.",
-  },
-];
+export const blogs: BlogPost[] = [];
 
 export const experiences = [
   {
