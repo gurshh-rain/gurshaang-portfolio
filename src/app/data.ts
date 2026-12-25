@@ -97,6 +97,19 @@ export const projects: Project[] = [
     blog: "/projects/uav",
   },
   {
+    id: "macbook-chrome",
+    kind: "personal project",
+    title: "chrome",
+    description:
+      "a mac menu bar app that turns the edges of your trackpad into sliders. hold fn and slide along an edge to change the volume, move through a spotify song, or scrub a video, with haptic ticks and a liquid glass bar.",
+    live: "https://macbookchrome.vercel.app",
+    github: "https://github.com/gurshh-rain/macbook_chrome",
+    video: "/projects/macbook-chrome.mp4",
+    poster: "/projects/macbook-chrome.jpg",
+    cover: true,
+    coverPosition: "center top",
+  },
+  {
     id: "drone-frame",
     kind: "cad",
     title: "drone frame",
