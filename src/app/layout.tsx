@@ -33,9 +33,6 @@ export const metadata: Metadata = {
   title: "gurshaan gill - tron @ uwaterloo",
   description:
     "gurshaan gill is a mechatronics engineering student at the university of waterloo building robotics, computer vision, and agentic ai systems.",
-  icons: {
-    icon: "/favicon.ico?v=1",
-  },
   metadataBase: new URL("https://gurshaangill.vercel.app"),
   openGraph: {
     title: "gurshaan gill - tron @ uwaterloo",
