@@ -109,22 +109,6 @@
   line-height: 1.55;
 }
 
-/* short list of in-progress projects under the grid */
-.upcoming {
-  display: grid;
-  gap: 6px;
-  margin: 0 0 48px;
-  padding: 0;
-  color: var(--muted);
-  font-size: 12px;
-  list-style: none;
-}
-
-.upcoming li::before {
-  margin-right: 8px;
-  content: "→";
-}
-
 @media (max-width: 520px) {
   .grid {
     grid-template-columns: 1fr;

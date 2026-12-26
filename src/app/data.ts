@@ -199,16 +199,6 @@ export const projects: Project[] = [
 
 // The /blogs page: personal writing (not the project write-ups, which live on /projects).
 // Add a post by creating src/app/blogs/<slug>/page.tsx and listing it here.
-/** in progress, listed at the bottom of the projects page */
-export const upcoming = [
-  "humanoid robot",
-  "carla fsd sim",
-  "electric scooter fsd",
-  "split-v computer vision research paper",
-  "humanoid actuator model",
-  "desktop lamp robot",
-];
-
 export type BlogPost = { href: string; title: string; date: string; summary?: string };
 export const blogs: BlogPost[] = [];
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projects, upcoming } from "../data";
+import { projects } from "../data";
 import { SiteControls } from "@/components/site-controls";
 import { GithubLink } from "@/components/github-link";
 import { ProjectCard } from "./project-card";
@@ -26,12 +26,6 @@ export default function Projects() {
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
-        <h2 className={styles.heading} id="upcoming-title">upcoming</h2>
-        <ul className={styles.upcoming} aria-labelledby="upcoming-title">
-          {upcoming.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </section>
     </main>
   );
