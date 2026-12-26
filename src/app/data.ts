@@ -75,6 +75,16 @@ export const projects: Project[] = [
     blog: "/projects/wato-asd",
   },
   {
+    id: "humanoid-table-tennis",
+    kind: "robotics",
+    title: "humanoid table tennis",
+    description:
+      "a humanoid trained in simulation to play table tennis, shown here in a match where both players are learned.",
+    video: "/projects/humanoid-table-tennis.mp4",
+    cover: true,
+    blog: "/projects/humanoid-table-tennis",
+  },
+  {
     id: "rl-arm",
     kind: "reinforcement learning",
     title: "rl robotic arm",
