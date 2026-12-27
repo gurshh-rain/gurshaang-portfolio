@@ -54,7 +54,7 @@ export default function Home() {
           <li>
             <span>made{" "}</span>
             <Link className="link-sand" href="/projects/split-v">split-v ↗</Link>
-            <span>, a learned tokenizer for efficient video vision transformers</span>
+            <span>, a learned tokenizer for efficient video vision transformers that beats rlt on ucf101 by up to 1.66 points</span>
           </li>
           <li><span className="marker-highlight marker-blue">now: tokenmaxxing + robotics</span></li>
           <li><span>looking for summer 2027 internships, reach out at gurshaan1124@gmail.com</span></li>
