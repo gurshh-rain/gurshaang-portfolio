@@ -80,6 +80,7 @@ export const projects: Project[] = [
     title: "humanoid table tennis",
     description:
       "a humanoid trained in simulation to play table tennis, shown here in a match where both players are learned.",
+    github: "https://github.com/gurshh-rain/unitree_table_tennis",
     video: "/projects/humanoid-table-tennis.mp4",
     cover: true,
     blog: "/projects/humanoid-table-tennis",

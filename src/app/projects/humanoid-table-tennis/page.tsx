@@ -9,6 +9,9 @@ export const metadata = {
   description: "a humanoid trained in simulation to play table tennis.",
 };
 
+const repo = "https://github.com/gurshh-rain/unitree_table_tennis";
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
 export default function HumanoidTableTennisPost() {
   return (
     <main id="top">
@@ -29,6 +32,7 @@ export default function HumanoidTableTennisPost() {
           <h1 className={styles.title}>teaching a humanoid to play table tennis</h1>
           <p className={styles.meta}>
             <span>robotics · simulation</span>
+            <a href={repo} {...ext}>github ↗</a>
           </p>
 
           <video
