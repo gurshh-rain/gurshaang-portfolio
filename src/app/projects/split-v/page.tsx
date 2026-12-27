@@ -61,6 +61,7 @@ export default function SplitVPost() {
             <span>
               <a href={repo} {...ext}>code ↗</a>
             </span>
+            <span className={styles.credit}><b>still running tests on better gpu</b></span>
           </p>
 
           <video
