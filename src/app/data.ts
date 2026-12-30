@@ -101,7 +101,7 @@ export const projects: Project[] = [
     title: "stealth uav",
     status: "*in progress",
     description:
-      "a tailless flying wing with two electric ducted fans buried in the body and a sawtooth trailing edge, designed in solidworks. an earlier version was tested in cfd.",
+      "a tailless flying wing with two electric ducted fans buried in the body and a sawtooth trailing edge, designed in solidworks and simulated in cfd.",
     image: "/projects/uav/final-top.png",
     cover: true,
     blog: "/projects/uav",
