@@ -101,10 +101,9 @@ export const projects: Project[] = [
     title: "stealth uav",
     status: "*in progress",
     description:
-      "a tailless flying-wing uav with a pusher prop, designed in solidworks and tested in cfd flow simulation before the build. the plan is a low-observable airframe: aligned edges, an internal bay, and a shielded, quieter prop.",
-    image: "/projects/uav/velocity-trajectories.png",
+      "a tailless flying wing with two electric ducted fans buried in the body and a sawtooth trailing edge, designed in solidworks. an earlier version was tested in cfd.",
+    image: "/projects/uav/final-top.png",
     cover: true,
-    coverPosition: "center 75%",
     blog: "/projects/uav",
   },
   {

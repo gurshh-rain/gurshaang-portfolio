@@ -8,15 +8,15 @@ import styles from "../blog.module.css";
 export const metadata = {
   title: "stealth uav — gurshaan gill",
   description:
-    "a tailless flying-wing uav designed in solidworks and tested with cfd, with a plan for a low-observable build.",
+    "a tailless flying-wing uav with two electric ducted fans, designed in solidworks.",
 };
 
-/** a cfd screenshot with a short note that follows the cursor on hover */
+/** a cad or cfd screenshot with a short note that follows the cursor on hover */
 function Fig({ src, alt, caption, hover }: { src: string; alt: string; caption: string; hover: string }) {
   return (
     <figure className={styles.figure}>
       <LocationHover place={hover}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- static cfd screenshot */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
         <img src={src} alt={alt} loading="lazy" />
       </LocationHover>
       <figcaption>{caption}</figcaption>
@@ -41,7 +41,7 @@ export default function UavPost() {
       <ScrollReveal>
         <article className={styles.post}>
           <Link className={styles.back} href="/projects">← work</Link>
-          <h1 className={styles.title}>stealth uav: a flying wing, tested in cfd first{" "}
+          <h1 className={styles.title}>stealth uav: a twin-edf flying wing{" "}
             <span style={{ color: "var(--muted)", fontWeight: 400 }}>*in progress</span>
           </h1>
           <p className={styles.meta}>
@@ -51,97 +51,186 @@ export default function UavPost() {
           </p>
 
           <Fig
-            src="/projects/uav/velocity-top.png"
-            hover="green streak = slow wake behind the prop"
-            alt="top cut plot of velocity: yellow flow behind both wings and a narrow green wake behind the propeller"
-            caption="fig. 1: top cut plot of velocity, with the propeller wake down the centre"
+            src="/projects/uav/final-intakes.png"
+            hover="orange = the two edfs, tucked inside the body"
+            alt="cad render of the final flying-wing uav from below, with two orange fans visible inside the intakes"
+            caption="fig. 1: the final design from below, with the two electric ducted fans in orange"
           />
 
           <p>
-            this is a small tailless flying wing with a swept planform, winglets at the tips, elevons
-            on the trailing edge and a pusher propeller at the back. i modelled it in solidworks and
-            ran it through flow simulation before building anything, to see how air moves over it at
-            roughly 10 m/s.
+            a tailless flying wing, modelled in solidworks. the final design swaps the propeller
+            for two electric ducted fans (edfs) buried in the body, uses a sawtooth trailing edge, and keeps the control
+            surfaces flush with the wing.
           </p>
 
-          <h2>1. velocity</h2>
-          <p>
-            air speeds up over the wing to about 11.8 m/s and slows behind it. the side cut shows
-            the slower wake trailing off the centre body, and the top cut shows the same wake
-            running straight back from the propeller hub, with no large separated regions on the
-            wings.
-          </p>
-          <Fig
-            src="/projects/uav/velocity-side.png"
-            hover="air speeds up over the top, slows behind the fin"
-            alt="side cut plot of velocity around the uav: faster flow above and below the body, a green slow-down region trailing behind the fin"
-            caption="fig. 2: side cut plot of velocity"
-          />
           <div className={styles.figurePair}>
             <Fig
-              src="/projects/uav/velocity-trajectories.png"
-            hover="red = fastest air, over the wing"
-              alt="isometric view of the flying-wing uav with flow trajectories coloured by velocity: orange free stream, red over the wing, green in the wake behind the pusher propeller"
-              caption="fig. 3: flow trajectories coloured by velocity (m/s)"
+              src="/projects/uav/final-top.png"
+              hover="clean top: no intakes, no tail"
+              alt="cad render of the final design from above: a smooth black flying wing with a sawtooth trailing edge and four dark control surfaces"
+              caption="fig. 2: top"
             />
             <Fig
-              src="/projects/uav/velocity-cut-iso.png"
-            hover="same top cut, tilted to show the wake"
-              alt="isometric velocity cut plane through the wing, showing the wake behind the propeller"
-              caption="fig. 4: the top velocity cut from fig. 1, seen in isometric"
+              src="/projects/uav/final-underside.png"
+              hover="both fan ducts run along the belly"
+              alt="cad render of the final design's underside, showing two ducts along the centre body and four control surfaces on the trailing edge"
+              caption="fig. 3: underside"
             />
           </div>
-
-          <h2>2. pressure</h2>
-          <p>
-            the upper surface sits at lower pressure than the leading edge, which is where the lift
-            comes from. the pressure is fairly even across the span, so neither wing is doing much
-            more work than the other.
-          </p>
           <Fig
-            src="/projects/uav/pressure-top.png"
-            hover="blue = low pressure on the upper surface"
-            alt="top view of surface pressure on the wing: mostly blue low pressure with lighter bands along the leading edge"
-            caption="fig. 5: surface pressure from above (pa)"
+            src="/projects/uav/final-front.png"
+            hover="thin wings blending into the centre body"
+            alt="front view of the final design: thin wings blending into a raised centre body, with the two intakes underneath"
+            caption="fig. 4: front"
           />
-          <div className={styles.figurePair}>
-            <Fig
-              src="/projects/uav/pressure-iso.png"
-            hover="tight lines = pressure changing fast at the leading edge"
-              alt="isometric view of surface pressure isolines across the wing and propeller"
-              caption="fig. 6: surface pressure isolines"
-            />
-            <Fig
-              src="/projects/uav/pressure-trajectories.png"
-            hover="streamlines stay attached across the span"
-              alt="isometric view of flow trajectories over the uav coloured by pressure"
-              caption="fig. 7: flow trajectories coloured by pressure"
-            />
-          </div>
 
-          <h2>3. making it stealthy</h2>
-          <p>the plan for the build is to keep it hard to see, hear and pick up on radar:</p>
-          <ul>
-            <li>
-              keep the tailless flying-wing shape. no fuselage or tall tail means fewer surfaces to
-              reflect radar back.
-            </li>
-            <li>
-              line up the leading and trailing edges at matching sweep angles so reflections
-              go off in a few narrow directions, not everywhere.
-            </li>
-            <li>
-              carry the battery, electronics and payload inside the centre body behind a flush
-              hatch, with nothing hanging off the outside.
-            </li>
-            <li>
-              keep the pusher propeller behind the wing, where the body shields it from the front
-              and below, and use a slower, larger prop to cut noise.
-            </li>
-            <li>
-              finish it in a matte, dark composite skin to keep visual glint and heat signature low.
-            </li>
-          </ul>
+          <p>
+            <span className={styles.credit}>working on simulation (cfd)</span>
+          </p>
+
+          <details className={styles.dropdown}>
+            <summary>
+              <h2>process</h2>
+              <span>four earlier concepts</span>
+            </summary>
+
+            <h3 className={styles.subheading}>design 01: flying wing with a pusher prop</h3>
+            <p>
+              a carbon-fibre wing with winglets and a propeller at the back. i ran this shape through
+              flow simulation at roughly 10 m/s.
+            </p>
+            <Fig
+              src="/projects/uav/design-01.png"
+              hover="the shape behind the simulations below"
+              alt="cad render of design 01: a carbon-fibre flying wing with curved winglets, two elevons and a pusher propeller"
+              caption="fig. 5: design 01"
+            />
+
+            <p>
+              air speeds up to about 11.8 m/s over the wing, and the wake runs straight back from the
+              propeller with no large separated regions on the wings.
+            </p>
+            <Fig
+              src="/projects/uav/velocity-top.png"
+              hover="green streak = slow wake behind the prop"
+              alt="top cut plot of velocity: yellow flow behind both wings and a narrow green wake behind the propeller"
+              caption="fig. 6: top cut plot of velocity"
+            />
+            <Fig
+              src="/projects/uav/velocity-side.png"
+              hover="air speeds up over the top, slows behind the fin"
+              alt="side cut plot of velocity around the uav: faster flow above and below the body, a green slow-down region trailing behind the fin"
+              caption="fig. 7: side cut plot of velocity"
+            />
+            <div className={styles.figurePair}>
+              <Fig
+                src="/projects/uav/velocity-trajectories.png"
+                hover="red = fastest air, over the wing"
+                alt="isometric view of the flying-wing uav with flow trajectories coloured by velocity: orange free stream, red over the wing, green in the wake behind the pusher propeller"
+                caption="fig. 8: flow trajectories coloured by velocity (m/s)"
+              />
+              <Fig
+                src="/projects/uav/velocity-cut-iso.png"
+                hover="same top cut, tilted to show the wake"
+                alt="isometric velocity cut plane through the wing, showing the wake behind the propeller"
+                caption="fig. 9: the cut from fig. 6, in isometric"
+              />
+            </div>
+
+            <p>
+              pressure is lower on the upper surface than at the leading edge, and fairly even across
+              the span.
+            </p>
+            <Fig
+              src="/projects/uav/pressure-top.png"
+              hover="blue = low pressure on the upper surface"
+              alt="top view of surface pressure on the wing: mostly blue low pressure with lighter bands along the leading edge"
+              caption="fig. 10: surface pressure from above (pa)"
+            />
+            <div className={styles.figurePair}>
+              <Fig
+                src="/projects/uav/pressure-iso.png"
+                hover="tight lines = pressure changing fast at the leading edge"
+                alt="isometric view of surface pressure isolines across the wing and propeller"
+                caption="fig. 11: surface pressure isolines"
+              />
+              <Fig
+                src="/projects/uav/pressure-trajectories.png"
+                hover="streamlines stay attached across the span"
+                alt="isometric view of flow trajectories over the uav coloured by pressure"
+                caption="fig. 12: flow trajectories coloured by pressure"
+              />
+            </div>
+
+            <h3 className={styles.subheading}>design 02: v-tail with a pusher prop</h3>
+            <p>a slim fuselage with swept wings, a v-tail and a single propeller behind it.</p>
+            <div className={styles.figurePair}>
+              <Fig
+                src="/projects/uav/design-02-iso.png"
+                hover="orange = control surfaces and the top hatch"
+                alt="cad render of design 02 from above: a dark swept-wing aircraft with a v-tail, orange control surfaces and a pusher propeller"
+                caption="fig. 13: design 02"
+              />
+              <Fig
+                src="/projects/uav/design-02-bottom.png"
+                hover="blue = servos for the control surfaces"
+                alt="cad render of design 02 from below, showing the servos and linkages on the wings and v-tail"
+                caption="fig. 14: underside"
+              />
+            </div>
+
+            <h3 className={styles.subheading}>design 03: quadplane</h3>
+            <p>
+              a straight wing on two booms, with four lift rotors for vertical takeoff and a pusher
+              prop for cruise.
+            </p>
+            <Fig
+              src="/projects/uav/design-03.png"
+              hover="four rotors to lift, one prop to cruise"
+              alt="cad render of design 03: a white and orange straight-wing aircraft with four lift rotors on two booms, a pusher propeller and an inverted v-tail"
+              caption="fig. 15: design 03"
+            />
+
+            <h3 className={styles.subheading}>design 04: v-tail with tilting wing fans</h3>
+            <p>
+              design 02 with a ducted fan set into each wing. the fans lie flat for vertical lift and
+              tilt forward for cruise.
+            </p>
+            <div className={styles.figurePair}>
+              <Fig
+                src="/projects/uav/design-04-iso.png"
+                hover="fans flat in the wing, for lift"
+                alt="cad render of design 04 with both wing fans lying flat inside the wings"
+                caption="fig. 16: fans flat"
+              />
+              <Fig
+                src="/projects/uav/design-04-tilted.png"
+                hover="same fans, turned to push forward"
+                alt="cad render of design 04 with both wing fans tilted upright"
+                caption="fig. 17: fans tilted"
+              />
+            </div>
+            <div className={styles.figurePair}>
+              <Fig
+                src="/projects/uav/design-04-bottom.png"
+                hover="each fan sits in a ring cut through the wing"
+                alt="cad render of design 04 from below with the wing fans flat"
+                caption="fig. 18: underside, fans flat"
+              />
+              <Fig
+                src="/projects/uav/design-04-underside.png"
+                hover="the rings swing out above and below the wing"
+                alt="cad render of design 04 from below with the wing fans tilted"
+                caption="fig. 19: underside, fans tilted"
+              />
+            </div>
+            <Fig
+              src="/projects/uav/design-04-front.png"
+              hover="fans facing forward, either side of the body"
+              alt="front view of design 04 with both wing fans tilted to face forward and the v-tail behind"
+              caption="fig. 20: front, fans tilted"
+            />
+          </details>
         </article>
       </ScrollReveal>
     </main>

@@ -43,6 +43,12 @@
   font-weight: 700;
 }
 
+.post .subheading {
+  margin: 28px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .post p,
 .post li {
   font-size: 13px;
@@ -255,4 +261,70 @@
   .figurePair {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* collapsible section (uav process): the whole heading row toggles it */
+.dropdown {
+  margin-top: 44px;
+}
+
+.dropdown summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--soft);
+  cursor: pointer;
+  list-style: none;
+}
+
+.dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.dropdown summary h2 {
+  margin: 0;
+}
+
+.dropdown summary > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* "show ⌄" / "hide ⌃" on the right */
+.dropdown summary::before {
+  content: "show";
+  order: 1;
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.dropdown[open] summary::before {
+  content: "hide";
+}
+
+.dropdown summary::after {
+  content: "";
+  order: 2;
+  width: 7px;
+  height: 7px;
+  margin: -4px 2px 0 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.dropdown[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.dropdown summary:hover {
+  background: color-mix(in srgb, var(--ink) 14%, var(--soft));
+}
+
+.dropdown summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
