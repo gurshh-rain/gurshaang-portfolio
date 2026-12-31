@@ -47,6 +47,7 @@ export default function UavPost() {
           <p className={styles.meta}>
             <span>aerospace · cad · cfd</span>
             <span>solidworks · flow simulation</span>
+            <span className={styles.credit}><b>working with shaoming wu</b></span>
             <span>in progress</span>
           </p>
 
